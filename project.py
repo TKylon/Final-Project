@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import Any, Optional, Sequence, Tuple
+from typing import Any, Optional, Sequence, Tuple, TypeAlias
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,8 +24,8 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.patches import Circle
 from numpy.typing import NDArray
 
-Array = NDArray[Any]
-Gaps = Sequence[Tuple[float, float]]
+Array: TypeAlias = NDArray[Any]
+Gaps: TypeAlias = Sequence[Tuple[float, float]]
 
 REFERENCE_PERIOD = 0.56686776  # days, approximate literature value (RR Lyr)
 MIN_PERIOD = 0.3  # days, search range lower limit
