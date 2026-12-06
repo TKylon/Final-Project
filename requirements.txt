@@ -1,0 +1,6 @@
+numpy>=2.3.4
+matplotlib>=3.10.7
+astropy>=7.2.0
+
+Optional
+lightkurve>=2.5.0
