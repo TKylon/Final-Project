@@ -447,7 +447,7 @@ def plot_analysis(
     plt.close(fig)
 
 
-def analyze_star(name, time, flux, reference, path,
+def analyze_star(name: str, time: ndarray, flux: ndarray, reference: float, path: path,
                  f_min=1.0 / MAX_PERIOD, f_max=1.0 / MIN_PERIOD) -> None:
     """Estimate the period with both methods, print a table, save a plot.
 
@@ -805,7 +805,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("\n=== Synthetic RR Lyrae-like star ===")
     time, flux = make_synthetic_star()
     analyze_star(f"{args.star} (TESS)", time, flux, args.period,
-             outdir / "real_analysis.png", f_min, f_max)
+            outdir / "real_analysis.png", f_min, f_max)
 
     real = load_real_star(args.star, Path(args.cache), download=args.real)
     if real is None:
