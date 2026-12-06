@@ -811,7 +811,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     print("\n=== Synthetic RR Lyrae-like star ===")
     time, flux = make_synthetic_star()
-     analyze_star(
+    analyze_star(
         f"{args.star} (TESS)", time, flux, args.period,
         outdir / "real_analysis.png", f_min, f_max
     )
