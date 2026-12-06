@@ -447,13 +447,8 @@ def plot_analysis(
     plt.close(fig)
 
 
-def analyze_star(
-    name: str,
-    time: Array,
-    flux: Array,
-    reference: float,
-    path: Path,
-) -> None:
+def analyze_star(name, time, flux, reference, path,
+                 f_min=1.0 / MAX_PERIOD, f_max=1.0 / MIN_PERIOD) -> None:
     """Estimate the period with both methods, print a table, save a plot.
 
     Parameters
@@ -467,7 +462,6 @@ def analyze_star(
     path : Path
         Output image path.
     """
-    f_min, f_max = 1.0 / MAX_PERIOD, 1.0 / MIN_PERIOD
     ls_out = lomb_scargle(time, flux, f_min, f_max)
     fft_out = fft_spectrum(time, flux, f_min, f_max)
     print(f"{name}: {time.size} observations")
@@ -771,6 +765,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
                         help="relative path of cached light curve")
     parser.add_argument("--outdir", default="figures",
                         help="relative output directory")
+    parser.add_argument("--period", type=float, default=REFERENCE_PERIOD,
+                        help="reference period in days")
+    parser.add_argument("--pmin", type=float, default=MIN_PERIOD,
+                        help="shortest period to search (days)")
+    parser.add_argument("--pmax", type=float, default=MAX_PERIOD,
+                        help="longest period to search (days)")
     # parse_known_args ignores extra flags, such as the ones Jupyter adds
     args, _ = parser.parse_known_args(argv)
     return args
@@ -797,15 +797,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     plt.switch_backend("Agg")
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    f_min, f_max = 1.0 / MAX_PERIOD, 1.0 / MIN_PERIOD
+    f_min, f_max = 1.0 / args.pmax, 1.0 / args.pmin
 
     print("=== Verification checks ===")
     passed = verify()
 
     print("\n=== Synthetic RR Lyrae-like star ===")
     time, flux = make_synthetic_star()
-    analyze_star("Synthetic star", time, flux, REFERENCE_PERIOD,
-                 outdir / "synthetic_analysis.png")
+    analyze_star(f"{args.star} (TESS)", time, flux, args.period,
+             outdir / "real_analysis.png", f_min, f_max)
 
     real = load_real_star(args.star, Path(args.cache), download=args.real)
     if real is None:
