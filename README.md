@@ -29,8 +29,7 @@ By default the script analyzes RR Lyr. To analyze another star, you give the scr
 Before running, check that TESS observed the star:
 
 ```python
-import lightkurve as lk
-print(lk.search_lightcurve("XZ Cyg", mission="TESS"))
+python -c 'import lightkurve as lk; print(lk.search_lightcurve("ZZ And", mission="TESS"))
 ```
 
 If nothing is returned, choose another star.
