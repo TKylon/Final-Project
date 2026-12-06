@@ -1,6 +1,6 @@
 # Final-Project
 Finding the Period of a Variable Star: Lomb-Scargle vs. FFT
-# Overview
+Overview
 
 This project estimates the pulsation period of a variable star from unevenly sampled brightness data and compares two methods: the Lomb-Scargle periodogram (works directly on uneven data) and the FFT (needs interpolation onto a uniform grid). It runs on a synthetic RR Lyrae-like star with a known true period, and on a real TESS light curve of RR Lyrae (cached in data/). It also produces two animations and a noise/gap error study. There is nothing interactive: every output is a PNG or a looping GIF.
 
