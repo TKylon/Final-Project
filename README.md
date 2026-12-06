@@ -19,12 +19,12 @@ By default the script analyzes RR Lyr. To analyze another star, you give the scr
 
 | Part | Option | What to use |
 |---|---|---|
-| Download the data | `--real` | Include it the first time you run a new star. It downloads the light curve if it is not already cached |
-| Star name | `--star "NAME"` | A name MAST recognizes (such as `"XZ Cyg"`) or a TIC ID (such as `"TIC 12345678"`) |
-| Cache file | `--cache PATH` | A different file for each star, for example `data/xz_cyg_tess.npz`. If you reuse a name, the old star's data are loaded instead |
-| Output folder | `--outdir FOLDER` | A different folder for each star, so figures are not overwritten |
-| Reference period | `--period DAYS` | The star's catalogue period in days, used to compute the percent error. Look it up in the AAVSO International Variable Star Index (https://vsx.aavso.org) |
-| Search window | `--pmin DAYS`, `--pmax DAYS` | The shortest and longest period to search. Use roughly half to double the expected period |
+| Download the data | **--real** | Include it the first time you run a new star. It downloads the light curve if it is not already cached |
+| Star name | **--star "NAME"** | A name MAST recognizes (such as **"XZ Cyg"**) or a TIC ID (such as **"TIC 12345678"**) |
+| Cache file | **--cache PATH** | A different file for each star, for example **data/xz_cyg_tess.npz**. If you reuse a name, the old star's data are loaded instead |
+| Output folder | **--outdir FOLDER** | A different folder for each star, so figures are not overwritten |
+| Reference period | **--period DAYS** | The star's catalogue period in days, used to compute the percent error. Look it up in the AAVSO International Variable Star Index (https://vsx.aavso.org) |
+| Search window | **--pmin DAYS**, **--pmax DAYS** | The shortest and longest period to search. Use roughly half to double the expected period |
 
 Before running, check that TESS observed the star:
 
@@ -44,20 +44,20 @@ python project.py --real --star "XZ Cyg" --cache data/xz_cyg_tess.npz \
     --outdir figures_xz_cyg --period 0.4665 --pmin 0.3 --pmax 0.7
 ```
 
-- `--star "XZ Cyg"` selects the star.
-- `--cache data/xz_cyg_tess.npz` saves the downloaded light curve for later runs.
-- `--outdir figures_xz_cyg` puts all figures and GIFs in their own folder.
-- `--period 0.4665` is the reference period used for the percent error.
-- `--pmin 0.3 --pmax 0.7` searches for periods between 0.3 and 0.7 days.
+- **--star "XZ Cyg"** selects the star.
+- **--cache data/xz_cyg_tess.npz** saves the downloaded light curve for later runs.
+- **--outdir figures_xz_cyg** puts all figures and GIFs in their own folder.
+- **--period 0.4665** is the reference period used for the percent error.
+- **--pmin 0.3 --pmax 0.7** searches for periods between 0.3 and 0.7 days.
 
-After the first run the data are cached, so you can repeat the analysis without internet by leaving out `--real`:
+After the first run the data are cached, so you can repeat the analysis without internet by leaving out **--real**:
 
 ```bash
 python project.py --star "XZ Cyg" --cache data/xz_cyg_tess.npz \
     --outdir figures_xz_cyg --period 0.4665 --pmin 0.3 --pmax 0.7
 ```
 
-Running `python project.py` with no options still analyzes the synthetic star and the cached RR Lyr data.
+Running **python project.py** with no options still analyzes the synthetic star and the cached RR Lyr data.
 
 # Parameters and Assumptions
 
