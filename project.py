@@ -15,16 +15,27 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import Any, Optional, Sequence, Tuple, TypeAlias
+from typing import (
+    TYPE_CHECKING, Any, Optional, Sequence, Tuple, TypeAlias)
 
-import matplotlib.pyplot as plt
-import numpy as np
-from astropy.timeseries import LombScargle
-from matplotlib.animation import FuncAnimation, PillowWriter
-from matplotlib.patches import Circle
-from numpy.typing import NDArray
+# The scientific packages are imported inside a guard so that this module
+# can still be imported (for example by documentation or style checkers)
+# in an environment without them. main() reports the problem clearly.
+IMPORT_ERROR: Optional[ImportError] = None
+try:
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from astropy.timeseries import LombScargle
+    from matplotlib.animation import FuncAnimation, PillowWriter
+    from matplotlib.patches import Circle
+except ImportError as import_err:
+    IMPORT_ERROR = import_err
 
-Array: TypeAlias = NDArray[Any]
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
+
+    Array: TypeAlias = NDArray[Any]
+
 Gaps: TypeAlias = Sequence[Tuple[float, float]]
 
 REFERENCE_PERIOD = 0.56686776  # days, approximate literature value (RR Lyr)
@@ -588,7 +599,18 @@ def animate_pulsation(
                  title=f"P = {period:.5f} d")
 
     def update(i: int) -> Tuple[Any, ...]:
-        """Move the marker and recolor the star for frame ``i``."""
+        """Move the marker and recolor the star for one frame.
+
+        Parameters
+        ----------
+        i : int
+            Frame index.
+
+        Returns
+        -------
+        tuple
+            The artists that changed.
+        """
         level = (frame_flux[i] - low) / (high - low)
         disk.set_radius(0.7 + 0.3 * level)
         disk.set_facecolor(cmap(level))
@@ -642,7 +664,18 @@ def animate_period_scan(
               xlabel="Trial period (days)", ylabel="LS power")
 
     def update(i: int) -> Tuple[Any, ...]:
-        """Refold the data at trial period ``i`` and move the cursor."""
+        """Refold the data at one trial period and move the cursor.
+
+        Parameters
+        ----------
+        i : int
+            Frame index (index into the trial periods).
+
+        Returns
+        -------
+        tuple
+            The artists that changed.
+        """
         points.set_offsets(np.column_stack((fold(time, trial[i]), flux)))
         cursor.set_data([trial[i]], [power_trial[i]])
         ax_fold.set_title(f"Trial period = {trial[i]:.5f} d")
@@ -677,7 +710,18 @@ def animate_parameter_sweep(path: Path, n_frames: int = 40) -> None:
     ax_fft = fig.add_subplot(grid[1, 1])
 
     def update(i: int) -> Tuple[Any, ...]:
-        """Regenerate the star for frame ``i`` and redraw all panels."""
+        """Regenerate the star for one frame and redraw all panels.
+
+        Parameters
+        ----------
+        i : int
+            Frame index (index into the noise and gap sweeps).
+
+        Returns
+        -------
+        tuple
+            Empty tuple; the axes are redrawn in place.
+        """
         time, flux = make_synthetic_star(
             noise=float(noise[i]), gaps=center_gap(float(gap[i])))
         p_ls, f_ls, pow_ls = lomb_scargle(time, flux, f_min, f_max)
@@ -745,6 +789,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     int
         0 if all verification checks pass, otherwise 1.
     """
+    if IMPORT_ERROR is not None:
+        print(f"Missing package ({IMPORT_ERROR}). "
+              "Run: pip install -r requirements.txt")
+        return 1
     args = parse_args(argv)
     plt.switch_backend("Agg")
     outdir = Path(args.outdir)
